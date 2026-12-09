@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10101b" />
+  <meta name="description" content="UNFOLD AI turns confusing documents into clear understanding." />
+  <title>UNFOLD AI — Understand anything</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="UNFOLD AI home"><span class="brand-mark"><span></span><span></span><span></span></span><span>UNFOLD<span class="brand-ai"> AI</span></span></a>
+    <nav class="top-links"><a href="#how">How it works</a><a href="#features">Features</a></nav>
+    <div class="top-right"><span class="status-dot"></span><span class="status-text">Your clarity companion</span><button class="icon-button" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">☼</button></div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="eyebrow"><span class="sparkle">✳</span> A clearer way to understand the world</div>
+      <h1>Don't just read it.<br><span class="gradient-text">Understand it.</span></h1>
+      <p class="hero-copy">Turn confusing documents, photos and big blocks of text into simple explanations you can actually understand.</p>
+
+      <section class="workspace" aria-label="Document upload workspace">
+        <div class="workspace-top"><div class="workspace-label"><span class="live-dot"></span> YOUR UNDERSTANDING SPACE</div><span class="private-label">⌑ &nbsp;Private by design</span></div>
+        <div class="tabs">
+          <button class="tab active" data-tab="upload"><span>↥</span> Upload a file</button>
+          <button class="tab" data-tab="paste"><span>⌘</span> Paste text</button>
+        </div>
+        <div class="upload-panel" id="uploadPanel">
+          <input id="fileInput" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp" hidden />
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose a document">
+            <div class="upload-icon"><span>↥</span></div>
+            <h3>Drop your file right here</h3>
+            <p>or <button class="text-button" id="browseBtn">browse files</button> from your device</p>
+            <div class="file-types"><span>PDF</span><span>PNG</span><span>JPG</span><span>WEBP</span><i>Up to 15 MB</i></div>
+          </div>
+          <div class="selected-file hidden" id="selectedFile"><span class="file-symbol">▤</span><div class="file-meta"><strong id="fileName">document.pdf</strong><small id="fileSize">Ready to understand</small></div><button class="remove-file" id="removeFile" aria-label="Remove file">×</button></div>
+        </div>
+        <div class="paste-panel hidden" id="pastePanel"><textarea id="textInput" placeholder="Paste anything you want to understand...&#10;&#10;A confusing notice, a paragraph from your textbook, an email, instructions — anything."></textarea><div class="paste-foot"><span>Tip: You can paste text in any language.</span><span id="charCount">0 characters</span></div></div>
+        <div class="workspace-bottom">
+          <label class="language-select">Explain in <select id="language"><option>English</option><option>Hindi</option><option>Marathi</option></select><span>⌄</span></label>
+          <button class="understand-btn" id="understandBtn"><span>✦</span> Understand this <span class="arrow">→</span></button>
+        </div>
+        <div class="error-message hidden" id="errorMessage"></div>
+      </section>
+      <div class="trust-line"><span>✦</span> No complicated words. No unnecessary noise. Just clarity.</div>
+    </section>
+
+    <section class="result-section hidden" id="resultSection">
+      <div class="result-heading"><div><div class="eyebrow"><span class="sparkle">✳</span> YOUR DOCUMENT, UNFOLDED</div><h2>Here's the simple version.</h2></div><button class="new-btn" id="newBtn">＋ New document</button></div>
+      <div class="result-layout">
+        <article class="result-card"><div class="card-top"><div><span class="card-kicker">✦ AI EXPLANATION</span><div class="source-name" id="sourceName">Your document</div></div><button class="copy-btn" id="copyBtn">Copy text</button></div><div class="answer-content" id="answerContent"></div></article>
+        <aside class="ask-card"><div class="ask-icon">✧</div><h3>Still curious?</h3><p>Ask anything about what you've just read. No question is too small.</p><div class="suggestions"><button class="suggestion">Explain this even more simply</button><button class="suggestion">What should I do next?</button><button class="suggestion">What are the key dates?</button></div><div class="chat-messages" id="chatMessages"></div><form class="ask-form" id="askForm"><input id="questionInput" placeholder="Ask a follow-up..." autocomplete="off" /><button aria-label="Send question">↑</button></form></aside>
+      </div>
+    </section>
+
+    <section class="features-section" id="features">
+      <div class="section-intro"><div class="eyebrow"><span class="sparkle">✳</span> LESS CONFUSION, MORE CLARITY</div><h2>Everything makes sense,<br><span class="muted-gradient">one explanation at a time.</span></h2></div>
+      <div class="feature-grid">
+        <article class="feature-card feature-large"><div class="feature-icon purple">✧</div><h3>Understands the whole picture</h3><p>Not just words on a page. UNFOLD looks at the context, connects the dots and explains what it all means.</p><div class="mini-summary"><span class="mini-label">✦ THE BIG PICTURE</span><div class="mini-line wide"></div><div class="mini-line"></div><div class="mini-line short"></div><div class="mini-pill">Made simple for you</div></div></article>
+        <article class="feature-card"><div class="feature-icon blue">⌕</div><h3>Find what matters</h3><p>Deadlines, important details, conditions and key information — brought to the surface.</p><div class="detail-chips"><span>Key dates</span><span>Requirements</span><span>Important points</span></div></article>
+        <article class="feature-card"><div class="feature-icon peach">↗</div><h3>Ask without hesitation</h3><p>Keep the conversation going. Ask follow-up questions until everything clicks.</p><div class="chat-preview"><span class="chat-bubble">Can you explain that part?</span><span class="chat-bubble answer">Of course. Here's what it means...</span></div></article>
+      </div>
+    </section>
+
+    <section class="how-section" id="how"><div class="section-intro"><div class="eyebrow"><span class="sparkle">✳</span> SIMPLE BY DESIGN</div><h2>Three steps to <span class="gradient-text">clarity.</span></h2></div><div class="steps"><div class="step"><span class="step-number">01</span><div class="step-icon">↥</div><h3>Bring anything</h3><p>Upload a PDF, snap a photo, or paste the text that's confusing you.</p></div><div class="step"><span class="step-number">02</span><div class="step-icon">✧</div><h3>Let AI understand</h3><p>UNFOLD reads the content, identifies what's important and connects the context.</p></div><div class="step"><span class="step-number">03</span><div class="step-icon">☼</div><h3>See it clearly</h3><p>Get a simple explanation and ask follow-up questions in your language.</p></div></div></section>
+  </main>
+  <footer><a class="brand" href="/"><span class="brand-mark"><span></span><span></span><span></span></span><span>UNFOLD<span class="brand-ai"> AI</span></span></a><span>Made for the curious. Built for clarity.</span><span>© 2026 UNFOLD AI</span></footer>
+  <script src="/app.js"></script>
+</body>
+</html>
